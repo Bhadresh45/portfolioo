@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- 🔥 CRITICAL: proper viewport for perfect scaling on ALL devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Jayesh Makwana | Pharmacist Head Manager · fully responsive</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* global reset & fluid values */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #041018;
+            --secondary-blue: #0b3b72;
+            --accent-gold: #d4af37;
+            --light-gray: #f8f9fa;
+            --dark-gray: #333;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* === RESPONSIVE BASE FONT === */
+        html {
+            font-size: 16px;
+        }
+        @media (max-width: 768px) {
+            html { font-size: 15px; }
+        }
+        @media (max-width: 480px) {
+            html { font-size: 14px; }
+        }
+
+        /* === NAVBAR (fully responsive, no overflow) === */
+        .navbar {
+            background-color: rgba(10, 61, 98, 0.98);
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            backdrop-filter: blur(6px);
+            width: 100%;
+            left: 0;
+            right: 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: white !important;
+            white-space: nowrap;
+        }
+        .navbar-brand i {
+            margin-right: 6px;
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.4rem 0.6rem;
+        }
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 2px var(--accent-gold);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            margin: 0 6px;
+            transition: 0.3s;
+            position: relative;
+            font-size: 1rem;
+            padding: 0.5rem 0 !important;
+        }
+        .nav-link:hover {
+            color: var(--accent-gold) !important;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* === HERO (full height but flexible) === */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(4,16,24,0.9) 0%, rgba(11,59,114,0.85) 100%), url('https://images.unsplash.com/photo-1585435557343-3b092031c6b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            color: white;
+            min-height: 100vh;  /* full screen on all devices */
+            display: flex;
+            align-items: center;
+            padding: 100px 0 60px;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .hero-name {
+            font-size: clamp(2.5rem, 10vw, 4.5rem);  /* 🔥 fluid scaling */
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: white;
+            transition: 0.4s;
+            display: inline-block;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+            line-height: 1.2;
+        }
+        .hero-name:hover {
+            color: var(--accent-gold);
+            transform: translateY(-6px) scale(1.02);
+            text-shadow: 0 12px 25px rgba(212,175,55,0.3);
+        }
+        .hero-name::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 4px;
+            background: var(--accent-gold);
+            margin: 8px auto 0;
+            transition: width 0.5s;
+            border-radius: 2px;
+        }
+        .hero-name:hover::after {
+            width: 70%;
+        }
+
+        .hero-title {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            letter-spacing: 1.5px;
+            line-height: 1.4;
+        }
+
+        .lead {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            margin-bottom: 2rem;
+        }
+
+        /* buttons scale nicely */
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 1rem;
+            margin: 0.5rem 0.25rem;
+            white-space: nowrap;
+        }
+        @media (max-width: 480px) {
+            .btn {
+                padding: 0.65rem 1.2rem;
+                font-size: 0.95rem;
+                white-space: normal;
+                width: 100%;
+                margin: 8px 0;
+            }
+            .hero-content .btn {
+                display: block;
+                width: 100%;
+            }
+            .me-3 {
+                margin-right: 0 !important;
+            }
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary-blue);
+        }
+        .btn-primary:hover {
+            background-color: #c2a032;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-outline-light {
+            border: 2px solid white;
+            background: transparent;
+        }
+        .btn-outline-light:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-4px);
+        }
+
+        /* === sections === */
+        .section {
+            padding: 80px 0;
+            width: 100%;
+            overflow: hidden;
+        }
+        @media (max-width: 768px) {
+            .section { padding: 60px 0; }
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 7vw, 3rem);
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-gold);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2rem;
+                white-space: normal;
+                text-align: center;
+                display: block;
+            }
+        }
+
+        /* about image - fully responsive */
+        .about-img {
+            border-radius: 50%;
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+            transition: transform 0.5s;
+            margin: 0 auto;
+            display: block;
+        }
+        .about-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* experience cards */
+        .experience-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 20px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            height: 100%;
+            border-top: 4px solid transparent;
+        }
+        .experience-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+            border-top-color: var(--accent-gold);
+        }
+        .experience-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.2rem;
+        }
+
+        /* portfolio grid — always 1->2->3 cols */
+        .portfolio-item {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            aspect-ratio: 4/3;
+            position: relative;
+        }
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 61, 98, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s;
+            padding: 15px;
+            text-align: center;
+            color: white;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+
+        /* contact form fluid */
+        .contact-form {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+            width: 100%;
+        }
+        .form-control {
+            padding: 14px 18px;
+            border-radius: 40px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(11,59,114,0.15);
+        }
+
+        /* footer */
+        .footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 50px 0 25px;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 44px;
+            color: white;
+            margin: 0 8px 8px 0;
+            transition: 0.3s;
+            font-size: 1.3rem;
+        }
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        /* extra small fine-tuning */
+        @media (max-width: 576px) {
+            .hero-section {
+                min-height: 90vh;
+                padding: 100px 0 40px;
+            }
+            .about-img {
+                max-width: 300px;
+            }
+            .contact-form {
+                padding: 30px 18px;
+            }
+            .footer .col-lg-6 {
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+                display: flex;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* touch optimization */
+        .nav-link, .btn, .social-links a {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation (responsive) -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-prescription-bottle-alt"></i> Jayesh</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-name">Jayesh Makwana</h1>
+                <p class="hero-title">SENIOR MANAGER · PHARMACEUTICAL EXECUTIVE · DRUG DEVELOPMENT STRATEGIST</p>
+                <p class="lead">With over 14 years of experience in pharmaceutical leadership, I specialize in transforming drug development pipelines, optimizing regulatory strategies, and driving commercial success for global healthcare organizations.</p>
+                <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-envelope me-2"></i>Contact Me</a>
+                    <a href="#portfolio" class="btn btn-outline-light"><i class="fas fa-briefcase me-2"></i>View Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">About Me</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 text-center">
+                    <img src="static/imge/img.png" alt="Jayesh Makwana" class="about-img img-fluid">
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-4">Leading Pharmaceutical Innovation with Strategic Vision</h3>
+                    <p>As a seasoned pharmaceutical executive, I have dedicated my career to advancing healthcare through strategic leadership in drug development, regulatory affairs, and commercial operations.</p>
+                    <p>My expertise spans multiple therapeutic areas including oncology, immunology, and rare diseases, with a proven track record of bringing innovative therapies from discovery to market.</p>
+                    <div class="row mt-4">
+                        <div class="col-sm-6 mb-2">
+                            <h5><i class="fas fa-graduation-cap text-primary me-2"></i> Education</h5>
+                            <p>Bachelor in Pharmacy, Gujarat University<br>PG Diploma in Clinical Research</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-primary mt-3">Connect With Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Professional Experience</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4"><div class="experience-card"><div class="experience-icon"><i class="fas fa-vial"></i></div><h4>Drug Development</h4><p>Led 15+ novel therapeutics from preclinical to Phase III, resulting in 8 FDA approvals.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="experience-card"><div class="experience-icon"><i class="fas fa-chart-line"></i></div><h4>Strategic Planning</h4><p>Increased pipeline value by $3.2B across three major pharmaceutical organizations.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="experience-card"><div class="experience-icon"><i class="fas fa-users"></i></div><h4>Team Leadership</h4><p>Managed global teams of 200+ scientists, clinicians across North America, Europe, Asia.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="experience-card"><div class="experience-icon"><i class="fas fa-file-contract"></i></div><h4>Regulatory Strategy</h4><p>Navigated FDA, EMA pathways; achieved accelerated approvals for breakthrough therapies.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="experience-card"><div class="experience-icon"><i class="fas fa-handshake"></i></div><h4>Business Development</h4><p>Structured licensing deals & partnerships valued at over $5B.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="experience-card"><div class="experience-icon"><i class="fas fa-globe"></i></div><h4>Global Operations</h4><p>Oversaw clinical trials & market expansion across 30+ countries.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">Portfolio & Achievements</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4"><div class="portfolio-item"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800" alt="Oncology" class="portfolio-img"><div class="portfolio-overlay"><h4 class="text-white">Oncology Pipeline</h4><p>Breakthrough immunotherapy: $2.1B annual sales</p></div></div></div>
+                <div class="col-md-6 col-lg-4"><div class="portfolio-item"><img src="https://www.shutterstock.com/image-photo/production-manufacture-medicines-drugs-pharmaceutical-260nw-1879883404.jpg" alt="Regulatory" class="portfolio-img"><div class="portfolio-overlay"><h4 class="text-white">Accelerated Approval</h4><p>FDA breakthrough for rare disease</p></div></div></div>
+                <div class="col-md-6 col-lg-4"><div class="portfolio-item"><img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=800" alt="Global" class="portfolio-img"><div class="portfolio-overlay"><h4 class="text-white">Global Expansion</h4><p>12 product launches worldwide</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Get In Touch</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <form method="POST" action="insert" id="contactForm">{% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-6"><input type="text" class="form-control" name="name" placeholder="Your Name" required></div>
+                                <div class="col-md-6"><input type="email" class="form-control" name="email" placeholder="Your Email" required></div>
+                            </div>
+                            <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+                            <textarea class="form-control" name="u_message" rows="5" placeholder="Your Message" required></textarea>
+                            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5 g-4">
+                <div class="col-sm-4 text-center"><div class="p-4 bg-light rounded"><i class="fas fa-phone fa-2x text-primary mb-3"></i><h5>Phone</h5><p>+1 (555) 123-4567</p></div></div>
+                <div class="col-sm-4 text-center"><div class="p-4 bg-light rounded"><i class="fas fa-envelope fa-2x text-primary mb-3"></i><h5>Email</h5><a href="#" class="text-decoration-none"><p>jay1988@gmail.com</p></a></div></div>
+                <div class="col-sm-4 text-center"><div class="p-4 bg-light rounded"><i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i><h5>Location</h5><p>Ahmedabad | Gujarat</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <h4>Jayesh Makwana</h4>
+                    <p>Strategic pharmaceutical executive driving innovation and commercial success in global healthcare.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/jayesh-makwana-b6236044/"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-researchgate"></i></a><a href="#"><i class="fas fa-file-pdf"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h4>Quick Links</h4>
+                    <div class="row">
+                        <div class="col-6"><ul class="list-unstyled"><li><a href="#home" class="text-white text-decoration-none">Home</a></li><li><a href="#about" class="text-white text-decoration-none">About</a></li><li><a href="#experience" class="text-white text-decoration-none">Experience</a></li></ul></div>
+                        <div class="col-6"><ul class="list-unstyled"><li><a href="#portfolio" class="text-white text-decoration-none">Portfolio</a></li><li><a href="#contact" class="text-white text-decoration-none">Contact</a></li><li><a href="#" class="text-white text-decoration-none">Privacy</a></li></ul></div>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5" style="border-color:rgba(255,255,255,0.1);">
+            <div class="text-center mt-3"><p>&copy; 2025 Jayesh Makwana. All Rights Reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href');
+                if(id==='#') return;
+                const el = document.querySelector(id);
+                if(el) window.scrollTo({top: el.offsetTop-70, behavior:'smooth'});
+            });
+        });
+        window.addEventListener('scroll', ()=>{
+            const nav = document.querySelector('.navbar');
+            nav.style.backgroundColor = window.scrollY>80 ? 'rgba(10, 61, 98, 0.98)' : 'rgba(10, 61, 98, 0.95)';
+        });
+        // optional name effect (light)
+        const heroName = document.querySelector('.hero-name');
+        if(heroName) {
+            heroName.addEventListener('mouseenter', function(){ this.style.textShadow = '0 15px 30px rgba(212,175,55,0.5)'; });
+            heroName.addEventListener('mouseleave', function(){ this.style.textShadow = '2px 2px 12px rgba(0,0,0,0.4)'; });
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Jayesh Makwana | Pharmacits Head Manager Portfolio</title>-->
+<!--    &lt;!&ndash; Bootstrap CSS &ndash;&gt;-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    &lt;!&ndash; Font Awesome for icons &ndash;&gt;-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">-->
+<!--    &lt;!&ndash; Google Fonts &ndash;&gt;-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">-->
+<!--    <style>-->
+<!--        :root {-->
+<!--            &#45;&#45;primary-blue: #041018;-->
+<!--            &#45;&#45;secondary-blue: #0b3b72;-->
+<!--            &#45;&#45;accent-gold: #d4af37;-->
+<!--            &#45;&#45;light-blue: #e6f2ff;-->
+<!--            &#45;&#45;dark-gray: #333333;-->
+<!--            &#45;&#45;light-gray: #f8f9fa;-->
+<!--        }-->
+
+<!--        * {-->
+<!--            margin: 0;-->
+<!--            padding: 0;-->
+<!--            box-sizing: border-box;-->
+<!--        }-->
+
+<!--        body {-->
+<!--            font-family: 'Montserrat', sans-serif;-->
+<!--            color: var(&#45;&#45;dark-gray);-->
+<!--            line-height: 1.6;-->
+<!--            overflow-x: hidden;-->
+<!--        }-->
+
+<!--        h1, h2, h3, h4, h5, h6 {-->
+<!--            font-family: 'Playfair Display', serif;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+
+<!--        /* Navbar Styling */-->
+<!--        .navbar {-->
+<!--            background-color: rgba(10, 61, 98, 0.95);-->
+<!--            padding: 1.2rem 0;-->
+<!--            transition: all 0.3s ease;-->
+<!--            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);-->
+<!--        }-->
+
+<!--        .navbar-brand {-->
+<!--            font-family: 'Playfair Display', serif;-->
+<!--            font-weight: 700;-->
+<!--            font-size: 1.8rem;-->
+<!--            color: white !important;-->
+<!--        }-->
+
+<!--        .nav-link {-->
+<!--            color: rgba(255, 255, 255, 0.85) !important;-->
+<!--            font-weight: 500;-->
+<!--            margin: 0 8px;-->
+<!--            transition: all 0.3s ease;-->
+<!--            position: relative;-->
+<!--        }-->
+
+<!--        .nav-link:hover {-->
+<!--            color: var(&#45;&#45;accent-gold) !important;-->
+<!--        }-->
+
+<!--        .nav-link::after {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            width: 0;-->
+<!--            height: 2px;-->
+<!--            background: var(&#45;&#45;accent-gold);-->
+<!--            left: 0;-->
+<!--            bottom: 0;-->
+<!--            transition: width 0.3s ease;-->
+<!--        }-->
+
+<!--        .nav-link:hover::after {-->
+<!--            width: 100%;-->
+<!--        }-->
+
+<!--        /* Hero Section */-->
+<!--        .hero-section {-->
+<!--            background: linear-gradient(rgba(10, 61, 98, 0.85), rgba(6, 90, 150, 0.9)), url('https://images.unsplash.com/photo-1585435557343-3b092031c6b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');-->
+<!--            background-size: cover;-->
+<!--            background-position: center;-->
+<!--            color: white;-->
+<!--            min-height: 100vh;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            padding-top: 80px;-->
+<!--        }-->
+
+<!--        .hero-content {-->
+<!--            max-width: 800px;-->
+<!--            margin: 0 auto;-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        /* Name hover effect */-->
+<!--        .hero-name {-->
+<!--            font-size: 4rem;-->
+<!--            font-weight: 700;-->
+<!--            margin-bottom: 1rem;-->
+<!--            color: white;-->
+<!--            transition: all 0.5s ease;-->
+<!--            position: relative;-->
+<!--            display: inline-block;-->
+<!--            cursor: pointer;-->
+<!--            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);-->
+<!--        }-->
+
+<!--        .hero-name:hover {-->
+<!--            color: var(&#45;&#45;accent-gold);-->
+<!--            transform: translateY(-10px) scale(1.05);-->
+<!--            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);-->
+<!--        }-->
+
+<!--        .hero-name::after {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            width: 100%;-->
+<!--            height: 4px;-->
+<!--            background: var(&#45;&#45;accent-gold);-->
+<!--            bottom: -10px;-->
+<!--            left: 0;-->
+<!--            transform: scaleX(0);-->
+<!--            transform-origin: bottom right;-->
+<!--            transition: transform 0.5s ease;-->
+<!--        }-->
+
+<!--        .hero-name:hover::after {-->
+<!--            transform: scaleX(1);-->
+<!--            transform-origin: bottom left;-->
+<!--        }-->
+
+<!--        .hero-title {-->
+<!--            font-size: 1.5rem;-->
+<!--            margin-bottom: 2rem;-->
+<!--            opacity: 0.9;-->
+<!--            letter-spacing: 2px;-->
+<!--        }-->
+
+<!--        /* Button Styling */-->
+<!--        .btn {-->
+<!--            padding: 12px 32px;-->
+<!--            border-radius: 30px;-->
+<!--            font-weight: 600;-->
+<!--            transition: all 0.3s ease;-->
+<!--            position: relative;-->
+<!--            overflow: hidden;-->
+<!--            z-index: 1;-->
+<!--        }-->
+
+<!--        .btn-primary {-->
+<!--            background-color: var(&#45;&#45;accent-gold);-->
+<!--            border-color: var(&#45;&#45;accent-gold);-->
+<!--            color: var(&#45;&#45;primary-blue);-->
+<!--        }-->
+
+<!--        .btn-primary:hover {-->
+<!--            background-color: #b8941f;-->
+<!--            border-color: #b8941f;-->
+<!--            color: white;-->
+<!--            transform: translateY(-5px);-->
+<!--            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);-->
+<!--        }-->
+
+<!--        .btn-outline-light {-->
+<!--            border-width: 2px;-->
+<!--        }-->
+
+<!--        .btn-outline-light:hover {-->
+<!--            background-color: rgba(255, 255, 255, 0.1);-->
+<!--            transform: translateY(-5px);-->
+<!--            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);-->
+<!--        }-->
+
+<!--        /* Section Styling */-->
+<!--        .section {-->
+<!--            padding: 100px 0;-->
+<!--        }-->
+
+<!--        .section-title {-->
+<!--            font-size: 2.8rem;-->
+<!--            margin-bottom: 3rem;-->
+<!--            color: var(&#45;&#45;primary-blue);-->
+<!--            position: relative;-->
+<!--            display: inline-block;-->
+<!--        }-->
+
+<!--        .section-title::after {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            width: 80px;-->
+<!--            height: 4px;-->
+<!--            background: var(&#45;&#45;accent-gold);-->
+<!--            bottom: -15px;-->
+<!--            left: 50%;-->
+<!--            transform: translateX(-50%);-->
+<!--        }-->
+
+<!--        /* About Section */-->
+<!--        .about-img {-->
+<!--            /* border-top: 800px;-->
+<!--            border-bottom:800px; */-->
+<!--            border-radius: 50%;-->
+<!--            width: 550px;-->
+<!--            height: 550px;-->
+<!--            object-fit: cover;-->
+<!--            overflow: hidden;-->
+<!--            box-shadow: 0 15px 30px rgba(0, 0, 0, 20);-->
+<!--            transition: transform 0.5s ease;-->
+<!--        }-->
+
+<!--        .about-img:hover {-->
+<!--            transform: scale(1.03);-->
+<!--        }-->
+
+<!--        /* Experience Cards */-->
+<!--        .experience-card {-->
+<!--            background: white;-->
+<!--            border-radius: 10px;-->
+<!--            padding: 30px;-->
+<!--            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);-->
+<!--            transition: all 0.4s ease;-->
+<!--            height: 100%;-->
+<!--            border-top: 4px solid transparent;-->
+<!--        }-->
+
+<!--        .experience-card:hover {-->
+<!--            transform: translateY(-15px);-->
+<!--            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);-->
+<!--            border-top: 4px solid var(&#45;&#45;accent-gold);-->
+<!--        }-->
+
+<!--        .experience-icon {-->
+<!--            font-size: 2.5rem;-->
+<!--            color: var(&#45;&#45;primary-blue);-->
+<!--            margin-bottom: 20px;-->
+<!--        }-->
+
+<!--        /* Portfolio Section */-->
+<!--        .portfolio-item {-->
+<!--            position: relative;-->
+<!--            border-radius: 10px;-->
+<!--            overflow: hidden;-->
+<!--            margin-bottom: 30px;-->
+<!--            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);-->
+<!--        }-->
+
+<!--        .portfolio-img {-->
+<!--            width: 100%;-->
+<!--            height: 250px;-->
+<!--            object-fit: cover;-->
+<!--            transition: transform 0.5s ease;-->
+<!--        }-->
+
+<!--        .portfolio-overlay {-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left: 0;-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            background: rgba(10, 61, 98, 0.85);-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--            justify-content: center;-->
+<!--            align-items: center;-->
+<!--            opacity: 0;-->
+<!--            transition: opacity 0.5s ease;-->
+<!--            padding: 20px;-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        .portfolio-item:hover .portfolio-overlay {-->
+<!--            opacity: 1;-->
+<!--        }-->
+
+<!--        .portfolio-item:hover .portfolio-img {-->
+<!--            transform: scale(1.1);-->
+<!--        }-->
+
+<!--        /* Contact Form */-->
+<!--        .contact-form {-->
+<!--            background: white;-->
+<!--            padding: 40px;-->
+<!--            border-radius: 10px;-->
+<!--            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);-->
+<!--        }-->
+
+<!--        .form-control {-->
+<!--            padding: 12px 15px;-->
+<!--            border-radius: 5px;-->
+<!--            border: 1px solid #ddd;-->
+<!--            margin-bottom: 20px;-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+
+<!--        .form-control:focus {-->
+<!--            border-color: var(&#45;&#45;primary-blue);-->
+<!--            box-shadow: 0 0 0 0.2rem rgba(10, 61, 98, 0.2);-->
+<!--        }-->
+
+<!--        /* Footer */-->
+<!--        .footer {-->
+<!--            background-color: var(&#45;&#45;primary-blue);-->
+<!--            color: white;-->
+<!--            padding: 60px 0 30px;-->
+<!--        }-->
+
+<!--        .social-links a {-->
+<!--            display: inline-block;-->
+<!--            width: 45px;-->
+<!--            height: 45px;-->
+<!--            background: rgba(255, 255, 255, 0.1);-->
+<!--            border-radius: 50%;-->
+<!--            text-align: center;-->
+<!--            line-height: 45px;-->
+<!--            color: white;-->
+<!--            margin-right: 10px;-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+
+<!--        .social-links a:hover {-->
+<!--            background: var(&#45;&#45;accent-gold);-->
+<!--            color: var(&#45;&#45;primary-blue);-->
+<!--            transform: translateY(-5px);-->
+<!--        }-->
+
+<!--        /* Responsive adjustments */-->
+<!--        @media (max-width: 992px) {-->
+<!--            .hero-name {-->
+<!--                font-size: 3.2rem;-->
+<!--            }-->
+
+<!--            .section {-->
+<!--                padding: 80px 0;-->
+<!--            }-->
+<!--        }-->
+
+<!--        @media (max-width: 768px) {-->
+<!--            .hero-name {-->
+<!--                font-size: 2.8rem;-->
+<!--            }-->
+
+<!--            .section-title {-->
+<!--                font-size: 2.3rem;-->
+<!--            }-->
+
+<!--            .contact-form {-->
+<!--                padding: 30px 20px;-->
+<!--            }-->
+<!--        }-->
+
+<!--        @media (max-width: 576px) {-->
+<!--            .hero-name {-->
+<!--                font-size: 2.2rem;-->
+<!--            }-->
+
+<!--            .hero-title {-->
+<!--                font-size: 1.2rem;-->
+<!--            }-->
+
+<!--            .btn {-->
+<!--                padding: 10px 25px;-->
+<!--            }-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--    &lt;!&ndash; Navigation Bar &ndash;&gt;-->
+<!--    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">-->
+<!--        <div class="container">-->
+<!--            <a class="navbar-brand" href="#"><i class="fas fa-prescription-bottle-alt me-2"></i>Pharmacist </a>-->
+<!--            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">-->
+<!--                <span class="navbar-toggler-icon"></span>-->
+<!--            </button>-->
+<!--            <div class="collapse navbar-collapse" id="navbarNav">-->
+<!--                <ul class="navbar-nav ms-auto">-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="#home">Home</a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="#about">About</a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="#experience">Experience</a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="#portfolio">Portfolio</a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="#contact">Contact</a>-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </nav>-->
+
+<!--    &lt;!&ndash; Hero Section &ndash;&gt;-->
+<!--    <section id="home" class="hero-section">-->
+<!--        <div class="container">-->
+<!--            <div class="hero-content">-->
+<!--                <h1 class="hero-name">Jayesh Makwana</h1>-->
+<!--                <p class="hero-title">SENIOR MANAGER PHARMACEUTICAL EXECUTIVE |  DRUG DEVELOPMENT STRATEGIST</p>-->
+<!--                <p class="lead mb-4">With over 14 years of experience in pharmaceutical leadership, I specialize in transforming drug development pipelines, optimizing regulatory strategies, and driving commercial success for global healthcare organizations.</p>-->
+<!--                <div class="mt-4">-->
+<!--                    <a href="#contact" class="btn btn-primary me-3"><i class="fas fa-envelope me-2"></i>Contact Me</a>-->
+<!--                    <a href="#portfolio" class="btn btn-outline-light"><i class="fas fa-briefcase me-2"></i>View Portfolio</a>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    &lt;!&ndash; About Section &ndash;&gt;-->
+<!--    <section id="about" class="section bg-light">-->
+<!--        <div class="container">-->
+<!--            <h2 class="section-title text-center">About Me</h2>-->
+<!--            <div class="row align-items-center">-->
+<!--                <div class="col-lg-6 mb-5 mb-lg-0">-->
+<!--                    <img src="static/imge/img.png" alt="Dr. Jayesh Makwana" class="img-fluid about-img">-->
+<!--                </div>-->
+<!--                <div class="col-lg-6">-->
+<!--                    <h3 class="mb-4">Leading Pharmaceutical Innovation with Strategic Vision</h3>-->
+<!--                    <p class="mb-4">As a seasoned pharmaceutical executive, I have dedicated my career to advancing healthcare through strategic leadership in drug development, regulatory affairs, and commercial operations.</p>-->
+<!--                    <p class="mb-4">My expertise spans across multiple therapeutic areas including oncology, immunology, and rare diseases, with a proven track record of bringing innovative therapies from discovery to market.</p>-->
+<!--                    <div class="row mt-5">-->
+<!--                        <div class="col-md-6 mb-3">-->
+<!--                            <h5><i class="fas fa-graduation-cap text-primary me-2"></i> Education</h5>-->
+<!--                            <p>Bachelor in Pharmacy, Gujarat University</p>-->
+
+<!--                            <p>Post graduation in Diploma,Clinical Research</p>-->
+
+<!--                        </div>-->
+<!--&lt;!&ndash;                        <div class="col-md-6 mb-3">&ndash;&gt;-->
+<!--&lt;!&ndash;                            &ndash;&gt;-->
+<!--&lt;!&ndash;                             <p>Post graduation in Diploma,Clinical Research</p>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+<!--                    </div>-->
+<!--                    <a href="#contact" class="btn btn-primary mt-3">Connect With Me</a>-->
+
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    &lt;!&ndash; Experience Section &ndash;&gt;-->
+<!--    <section id="experience" class="section">-->
+<!--        <div class="container">-->
+<!--            <h2 class="section-title text-center">Professional Experience</h2>-->
+<!--            <div class="row">-->
+<!--                <div class="col-lg-4 col-md-6 mb-4">-->
+<!--                    <div class="experience-card">-->
+<!--                        <div class="experience-icon">-->
+<!--                            <i class="fas fa-vial"></i>-->
+<!--                        </div>-->
+<!--                        <h4>Drug Development</h4>-->
+<!--                        <p>Led cross-functional teams in the development of 15+ novel therapeutics from preclinical to Phase III trials, resulting in 8 FDA approvals.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-lg-4 col-md-6 mb-4">-->
+<!--                    <div class="experience-card">-->
+<!--                        <div class="experience-icon">-->
+<!--                            <i class="fas fa-chart-line"></i>-->
+<!--                        </div>-->
+<!--                        <h4>Strategic Planning</h4>-->
+<!--                        <p>Developed and executed portfolio strategies that increased pipeline value by $3.2B across three major pharmaceutical organizations.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-lg-4 col-md-6 mb-4">-->
+<!--                    <div class="experience-card">-->
+<!--                        <div class="experience-icon">-->
+<!--                            <i class="fas fa-users"></i>-->
+<!--                        </div>-->
+<!--                        <h4>Team Leadership</h4>-->
+<!--                        <p>Managed global teams of 200+ scientists, clinicians, and regulatory professionals across North America, Europe, and Asia.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-lg-4 col-md-6 mb-4">-->
+<!--                    <div class="experience-card">-->
+<!--                        <div class="experience-icon">-->
+<!--                            <i class="fas fa-file-contract"></i>-->
+<!--                        </div>-->
+<!--                        <h4>Regulatory Strategy</h4>-->
+<!--                        <p>Navigated complex regulatory pathways with FDA, EMA, and other global health authorities, achieving accelerated approvals for breakthrough therapies.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-lg-4 col-md-6 mb-4">-->
+<!--                    <div class="experience-card">-->
+<!--                        <div class="experience-icon">-->
+<!--                            <i class="fas fa-handshake"></i>-->
+<!--                        </div>-->
+<!--                        <h4>Business Development</h4>-->
+<!--                        <p>Structured and negotiated licensing deals, acquisitions, and partnerships valued at over $5B with biotech companies and academic institutions.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-lg-4 col-md-6 mb-4">-->
+<!--                    <div class="experience-card">-->
+<!--                        <div class="experience-icon">-->
+<!--                            <i class="fas fa-globe"></i>-->
+<!--                        </div>-->
+<!--                        <h4>Global Operations</h4>-->
+<!--                        <p>Oversaw international clinical trials and market expansion initiatives across 30+ countries, adapting strategies to diverse regulatory environments.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    &lt;!&ndash; Portfolio Section &ndash;&gt;-->
+<!--    <section id="portfolio" class="section bg-light">-->
+<!--        <div class="container">-->
+<!--            <h2 class="section-title text-center">Portfolio & Achievements</h2>-->
+<!--            <div class="row">-->
+<!--                <div class="col-lg-4 col-md-6">-->
+<!--                    <div class="portfolio-item">-->
+<!--                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Oncology Drug Development" class="portfolio-img">-->
+<!--                        <div class="portfolio-overlay">-->
+<!--                            <h4 class="text-white">Oncology Pipeline Transformation</h4>-->
+<!--                            <p class="text-white">Led development of breakthrough immunotherapy that achieved $2.1B in annual sales</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-lg-4 col-md-6">-->
+<!--                    <div class="portfolio-item">-->
+<!--                        <img src="https://www.shutterstock.com/image-photo/production-manufacture-medicines-drugs-pharmaceutical-260nw-1879883404.jpg" alt="Regulatory Approval" class="portfolio-img">-->
+<!--                        <div class="portfolio-overlay">-->
+<!--                            <h4 class="text-white">Accelerated Regulatory Approval</h4>-->
+<!--                            <p class="text-white">Secured FDA breakthrough designation and priority review for rare disease therapy</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-lg-4 col-md-6">-->
+<!--                    <div class="portfolio-item">-->
+<!--                        <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Global Expansion" class="portfolio-img">-->
+<!--                        <div class="portfolio-overlay">-->
+<!--                            <h4 class="text-white">Global Market Expansion</h4>-->
+<!--                            <p class="text-white">Directed successful launch of 12 products across international markets</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    &lt;!&ndash; Contact Section &ndash;&gt;-->
+<!--    <section id="contact" class="section">-->
+<!--        <div class="container">-->
+<!--            <h2 class="section-title text-center">Get In Touch</h2>-->
+<!--            <div class="row">-->
+<!--                <div class="col-lg-8 mx-auto">-->
+<!--                    <div class="contact-form">-->
+<!--                        <form method="POST" action="insert" id="contactForm" enctype="multipart/form-data">{% csrf_token %}-->
+<!--                            <div class="row">-->
+<!--                                <div class="col-md-6">-->
+<!--                                    <div class="form-group">-->
+<!--                                        <input type="text" class="form-control" name="name" id="name" placeholder="Your Name" required>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="col-md-6">-->
+<!--                                    <div class="form-group">-->
+<!--                                        <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="form-group">-->
+<!--                                <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>-->
+<!--                            </div>-->
+<!--                            <div class="form-group">-->
+<!--                                <textarea class="form-control" name="u_message" id="message" rows="5" placeholder="Your Message" required></textarea>-->
+<!--                            </div>-->
+<!--                            <button type="submit" class="btn btn-primary w-100">Send Message</button>-->
+<!--                        </form>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="row mt-5">-->
+<!--                <div class="col-md-4 text-center mb-4">-->
+<!--                    <div class="p-4 bg-light rounded">-->
+<!--                        <i class="fas fa-phone fa-2x text-primary mb-3"></i>-->
+<!--                        <h5>Phone</h5>-->
+<!--                        <p>+1 (555) 123-4567</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-md-4 text-center mb-4">-->
+<!--                    <div class="p-4 bg-light rounded">-->
+<!--                        <i class="fas fa-envelope fa-2x text-primary mb-3"></i>-->
+<!--                        <h5>Email</h5>-->
+<!--                       <a href=""> <p>jay1988@gmail.com</p> </a>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-md-4 text-center mb-4">-->
+<!--                    <div class="p-4 bg-light rounded">-->
+<!--                        <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>-->
+<!--                        <h5>Location</h5>-->
+<!--                        <p>Ahmedabad | Gujarat </p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    &lt;!&ndash; Footer &ndash;&gt;-->
+<!--    <footer class="footer">-->
+<!--        <div class="container">-->
+<!--            <div class="row">-->
+<!--                <div class="col-lg-6">-->
+<!--                    <h4 class="mb-4">Jayesh Makwana</h4>-->
+<!--                    <p class="mb-4">Strategic pharmaceutical executive with a proven track record of driving innovation and commercial success in global healthcare markets.</p>-->
+<!--                    <div class="social-links">-->
+<!--                        <a href="https://www.linkedin.com/in/jayesh-makwana-b6236044/"><i class="fab fa-linkedin-in"></i></a>-->
+<!--                        <a href="#"><i class="fab fa-twitter"></i></a>-->
+<!--                        <a href="#"><i class="fab fa-researchgate"></i></a>-->
+<!--                        <a href="#"><i class="fas fa-file-pdf"></i></a>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-lg-6">-->
+<!--                    <h4 class="mb-4">Quick Links</h4>-->
+<!--                    <div class="row">-->
+<!--                        <div class="col-6">-->
+<!--                            <ul class="list-unstyled">-->
+<!--                                <li><a href="#home" class="text-white text-decoration-none mb-2 d-block">Home</a></li>-->
+<!--                                <li><a href="#about" class="text-white text-decoration-none mb-2 d-block">About</a></li>-->
+<!--                                <li><a href="#experience" class="text-white text-decoration-none mb-2 d-block">Experience</a></li>-->
+<!--                            </ul>-->
+<!--                        </div>-->
+<!--                        <div class="col-6">-->
+<!--                            <ul class="list-unstyled">-->
+<!--                                <li><a href="#portfolio" class="text-white text-decoration-none mb-2 d-block">Portfolio</a></li>-->
+<!--                                <li><a href="#contact" class="text-white text-decoration-none mb-2 d-block">Contact</a></li>-->
+<!--                                <li><a href="#" class="text-white text-decoration-none mb-2 d-block">Privacy Policy</a></li>-->
+<!--                            </ul>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <hr class="mt-5 mb-4" style="border-color: rgba(255,255,255,0.1);">-->
+<!--            <div class="text-center">-->
+<!--                <p>&copy; 2023 Dr. Jayesh Makwana. All Rights Reserved.</p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </footer>-->
+
+<!--    &lt;!&ndash; Bootstrap JS Bundle with Popper &ndash;&gt;-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--    &lt;!&ndash; Custom JavaScript &ndash;&gt;-->
+<!--    <script>-->
+<!--        // Smooth scrolling for navigation links-->
+<!--        document.querySelectorAll('a[href^="#"]').forEach(anchor => {-->
+<!--            anchor.addEventListener('click', function(e) {-->
+<!--                e.preventDefault();-->
+
+<!--                const targetId = this.getAttribute('href');-->
+<!--                if(targetId === '#') return;-->
+
+<!--                const targetElement = document.querySelector(targetId);-->
+<!--                if(targetElement) {-->
+<!--                    window.scrollTo({-->
+<!--                        top: targetElement.offsetTop - 80,-->
+<!--                        behavior: 'smooth'-->
+<!--                    });-->
+<!--                }-->
+<!--            });-->
+<!--        });-->
+
+<!--        // Navbar background change on scroll-->
+<!--        window.addEventListener('scroll', function() {-->
+<!--            const navbar = document.querySelector('.navbar');-->
+<!--            if(window.scrollY > 100) {-->
+<!--                navbar.style.backgroundColor = 'rgba(10, 61, 98, 0.98)';-->
+<!--                navbar.style.padding = '0.8rem 0';-->
+<!--            } else {-->
+<!--                navbar.style.backgroundColor = 'rgba(10, 61, 98, 0.95)';-->
+<!--                navbar.style.padding = '1.2rem 0';-->
+<!--            }-->
+<!--        });-->
+
+<!--&lt;!&ndash;        // Form submission handling&ndash;&gt;-->
+<!--&lt;!&ndash;        document.getElementById('contactForm').addEventListener('submit', function(e) {&ndash;&gt;-->
+<!--&lt;!&ndash;            e.preventDefault();&ndash;&gt;-->
+
+<!--&lt;!&ndash;            // Get form values&ndash;&gt;-->
+<!--&lt;!&ndash;            const name = document.getElementById('name').value;&ndash;&gt;-->
+<!--&lt;!&ndash;            const email = document.getElementById('email').value;&ndash;&gt;-->
+<!--&lt;!&ndash;            const subject = document.getElementById('subject').value;&ndash;&gt;-->
+<!--&lt;!&ndash;            const message = document.getElementById('message').value;&ndash;&gt;-->
+
+<!--&lt;!&ndash;            // In a real application, you would send this data to a server&ndash;&gt;-->
+<!--&lt;!&ndash;            // For this example, we'll just show an alert&ndash;&gt;-->
+<!--&lt;!&ndash;            alert(`Thank you ${name}! Your message has been sent. I will get back to you at ${email} as soon as possible.`);&ndash;&gt;-->
+
+<!--&lt;!&ndash;            // Reset form&ndash;&gt;-->
+<!--&lt;!&ndash;            document.getElementById('contactForm').reset();&ndash;&gt;-->
+<!--&lt;!&ndash;        });&ndash;&gt;-->
+
+<!--        // Enhanced name hover effect-->
+<!--        const heroName = document.querySelector('.hero-name');-->
+
+<!--        heroName.addEventListener('mouseenter', function() {-->
+<!--            // Add some random movement for expensive effect-->
+<!--            const randomX = Math.floor(Math.random() * 10) - 5;-->
+<!--            const randomY = Math.floor(Math.random() * 10) - 5;-->
+
+<!--            this.style.transform = `translate(${randomX}px, ${randomY}px) scale(1.05)`;-->
+<!--            this.style.textShadow = '0 15px 30px rgba(212, 175, 55, 0.4)';-->
+<!--        });-->
+
+<!--        heroName.addEventListener('mouseleave', function() {-->
+<!--            this.style.transform = 'translateY(0) scale(1)';-->
+<!--            this.style.textShadow = '2px 2px 8px rgba(0, 0, 0, 0.3)';-->
+<!--        });-->
+<!--    </script>-->
+<!--</body>-->
+<!--</html>-->
